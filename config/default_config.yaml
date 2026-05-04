@@ -1,0 +1,95 @@
+# Personal AI Agent — Default Configuration
+# This file contains all default settings. CEO preferences override these.
+
+app:
+  name: "Personal AI Agent"
+  version: "1.0.0"
+  data_dir: "~/.personal-ai-agent"
+  log_level: "INFO"
+
+# ─── Ollama / AI Engine ───
+ai:
+  ollama_host: "http://localhost:11434"
+  default_model: "llama3.2:3b"        # For 16GB+ RAM
+  compact_model: "phi3:mini"           # For <16GB RAM
+  max_context_tokens: 4096
+  temperature: 0.7
+  confidence_threshold: 0.80           # Below this, ask CEO for confirmation
+
+# ─── Workflow Triggers ───
+workflows:
+  briefing:
+    daily_schedule: "07:30"             # Generate daily brief at this time
+    pre_meeting_minutes: 30             # Brief N minutes before meetings
+    output_format: "pdf"                # pdf | slides | dashboard
+    delivery_channel: "dashboard"       # email | slack | dashboard
+
+  mails:
+    poll_interval_seconds: 60
+    auto_send_enabled: false            # Requires CEO approval first 30 days
+    trust_period_days: 30               # After this, enable auto-send
+
+  calendar:
+    travel_distance_threshold_km: 50    # Trigger travel management above this
+    default_meeting_duration_min: 30
+    default_platform: "google_meet"     # google_meet | zoom | teams
+
+  task_tracking:
+    followup_hours: [48, 24]            # Pre-deadline reminder hours
+    escalation_contacts: []              # Populated during onboarding
+
+  confidential:
+    max_auth_attempts: 3
+    session_timeout_minutes: 15
+    weekly_review_day: "friday"
+
+# ─── Reliability ───
+reliability:
+  watchdog_check_interval_seconds: 60
+  health_log_interval_seconds: 60
+  max_ram_usage_gb: 4.0
+  disk_warning_threshold_gb: 5.0
+  crash_restart_timeout_seconds: 30
+
+# ─── Security ───
+security:
+  encryption_algorithm: "AES-256-GCM"
+  audit_log_retention_days: 365
+  token_refresh_before_expiry_minutes: 5
+  vault_path: "~/.personal-ai-agent/vault"
+
+# ─── Playwright ───
+playwright:
+  headless: true
+  browser: "chromium"
+  retry_attempts: 3
+  retry_backoff_base_seconds: 2
+  selector_health_check_interval_hours: 24
+  screenshot_on_fail: true
+
+# ─── Data Sources (populated during onboarding) ───
+data_sources:
+  gmail:
+    enabled: false
+    client_id: ""
+    scopes:
+      - "https://www.googleapis.com/auth/gmail.modify"
+
+  google_calendar:
+    enabled: false
+    client_id: ""
+    scopes:
+      - "https://www.googleapis.com/auth/calendar"
+
+  outlook:
+    enabled: false
+    client_id: ""
+    tenant_id: ""
+
+  crm:
+    provider: ""                        # salesforce | hubspot
+    enabled: false
+
+  slack:
+    enabled: false
+    bot_token: ""
